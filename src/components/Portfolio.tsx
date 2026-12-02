@@ -30,7 +30,7 @@ import proPreOwned4Asset from "../assets/pro-preowned-slide-4.jpeg";
 import proPreOwned5Asset from "../assets/pro-preowned-slide-5.jpeg";
 import yogaMetaCampaignSlide1 from "../assets/yoga-meta-campaign-slide-1.jpg";
 import yogaMetaCampaignSlide2 from "../assets/yoga-meta-campaign-slide-2.jpg";
-import hydrotechLogo from "../assets/hydrotech-innovations-logo.png";
+import hydrotechLogo from "../assets/Hydrotech-Innovations-logo.png";
  
 /* ---------- Animation helpers ---------- */
 
@@ -805,6 +805,7 @@ function Projects() {
 type LogoMark = {
   name: string;
   image: string;
+  url?: string;
 };
 
 const logofolio: LogoMark[] = [
@@ -1392,38 +1393,10 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelTile; floatIndex?: nu
               className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full"
               style={{ background: "oklch(0.1 0.03 22)" }}
             />
-            {/* Reel body */}
-            <div className="flex h-full flex-col justify-end p-4">
-              {reel.emoji && (
-                <div className="absolute inset-0 grid place-items-center text-6xl opacity-90">
-                  {reel.emoji}
-                </div>
-              )}
-              <div className="relative z-10">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.25em] opacity-80">
-                  {reel.caption}
-                </div>
-                <div
-                  className="mt-1 text-xl font-black uppercase leading-tight"
-                  style={{ fontFamily: "var(--font-heavy)" }}
-                >
-                  {reel.headline}
-                </div>
-              </div>
-              {/* Play button */}
-              <div
-                aria-hidden
-                className="absolute left-1/2 top-1/2 z-10 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full backdrop-blur"
-                style={{ background: "oklch(1 0 0 / 0.2)" }}
-              >
-                <div
-                  className="ml-1 h-0 w-0"
-                  style={{
-                    borderTop: "10px solid transparent",
-                    borderBottom: "10px solid transparent",
-                    borderLeft: "16px solid currentColor",
-                  }}
-                />
+            {/* Reel placeholder */}
+            <div className="relative z-10 flex h-full flex-col items-center justify-center p-4 text-center">
+              <div className="font-display text-xl font-semibold italic leading-tight sm:text-3xl">
+                {reel.headline}
               </div>
             </div>
           </div>
@@ -1497,37 +1470,29 @@ function CaseStudy({ data, index }: { data: CaseStudyData; index: number }) {
         </header>
 
         {/* Main visual collage */}
-        {/* Mobile: phone first, then grid. Desktop: side-by-side. */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
-          {/* Phone (mobile order 1, desktop order 2) */}
-          <div className="order-1 lg:order-2 lg:pl-2">
-            <PhoneMockup reel={data.reel} floatIndex={index} />
-          </div>
-
-          {/* 2x2 image grid (mobile order 2, desktop order 1) */}
-          <div className="order-2 lg:order-1">
-            {data.showcase ? (
-              <ShowcaseGrid showcase={data.showcase} />
-            ) : (
-              <motion.div
-                className="grid grid-cols-2 gap-3 sm:gap-4"
-                variants={stagger}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: false, amount: 0.15 }}
-              >
-                {data.postImages.map((tile, i) => (
-                  <motion.div
-                    key={i}
-                    variants={fadeUp}
-                    className="transition-transform duration-300 hover:scale-[1.02]"
-                  >
-                    <PostImage tile={tile} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
-          </div>
+        {/* Full-width post collage */}
+        <div className="mt-8">
+          {data.showcase ? (
+            <ShowcaseGrid showcase={data.showcase} />
+          ) : (
+            <motion.div
+              className="grid grid-cols-2 gap-3 sm:gap-4"
+              variants={stagger}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: false, amount: 0.15 }}
+            >
+              {data.postImages.map((tile, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp}
+                  className="transition-transform duration-300 hover:scale-[1.02]"
+                >
+                  <PostImage tile={tile} />
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
         </div>
 
         {data.showcase && (data.showcase.tagline || data.showcase.badges.length > 0) && (
@@ -1877,6 +1842,40 @@ function SocialProjects() {
         <div className="mt-14 space-y-14 sm:space-y-20">
           {caseStudies.map((c, i) => (
             <CaseStudy key={c.id} data={c} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const comingSoonReel: ReelTile = {
+  bg: "var(--accent)",
+  fg: "var(--cream)",
+  headline: "Coming Soon",
+  altText: "Reel preview coming soon",
+};
+
+function Reels() {
+  return (
+    <section id="reels" aria-labelledby="reels-title" className="relative px-5 py-20 sm:py-24">
+      <ChalkStar
+        className="pointer-events-none absolute left-[7%] top-12 rotate-[-10deg] text-[color:var(--cream)]/70"
+        size={48}
+      />
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <div className="text-center">
+            <span className="handwritten text-2xl text-[color:var(--star)]">short-form video</span>
+            <h2 id="reels-title" className="heavy mt-2 text-5xl uppercase text-[color:var(--cream)] sm:text-6xl">
+              Reels.
+            </h2>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid grid-cols-1 justify-items-center gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
+          {[0, 1, 2].map((index) => (
+            <PhoneMockup key={index} reel={comingSoonReel} floatIndex={index} />
           ))}
         </div>
       </div>
@@ -2433,6 +2432,7 @@ export default function Portfolio() {
       <Background />
       <Logofolio />
       <SocialProjects />
+      <Reels />
       <Results />
       <Packages />
       <Testimonials />
