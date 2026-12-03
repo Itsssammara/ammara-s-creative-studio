@@ -31,6 +31,7 @@ import proPreOwned5Asset from "../assets/pro-preowned-slide-5.jpeg";
 import yogaMetaCampaignSlide1 from "../assets/yoga-meta-campaign-slide-1.jpg";
 import yogaMetaCampaignSlide2 from "../assets/yoga-meta-campaign-slide-2.jpg";
 import hydrotechLogo from "../assets/Hydrotech-Innovations-logo.png";
+import gatesvilleReel from "@/assets/gatesville-pet-centre-reel-1.mp4.asset.json";
  
 /* ---------- Animation helpers ---------- */
 
@@ -921,6 +922,7 @@ type ReelTile = {
   caption?: string;
   emoji?: string;
   altText: string;
+  videoUrl?: string;
 };
 
 type Metric = { value: string; label: string };
@@ -1393,12 +1395,23 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelTile; floatIndex?: nu
               className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full"
               style={{ background: "oklch(0.1 0.03 22)" }}
             />
-            {/* Reel placeholder */}
-            <div className="relative z-10 flex h-full flex-col items-center justify-center p-4 text-center">
-              <div className="font-display text-xl font-semibold italic leading-tight sm:text-3xl">
-                {reel.headline}
+            {reel.videoUrl ? (
+              <video
+                src={reel.videoUrl}
+                aria-label={reel.altText}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 h-full w-full object-contain"
+              />
+            ) : (
+              <div className="relative z-10 flex h-full flex-col items-center justify-center p-4 text-center">
+                <div className="font-display text-xl font-semibold italic leading-tight sm:text-3xl">
+                  {reel.headline}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </motion.div>
@@ -1856,6 +1869,12 @@ const comingSoonReel: ReelTile = {
   altText: "Reel preview coming soon",
 };
 
+const featuredReel: ReelTile = {
+  ...comingSoonReel,
+  altText: "The Gatesville Pet Centre promotional reel",
+  videoUrl: gatesvilleReel.url,
+};
+
 function Reels() {
   return (
     <section id="reels" aria-labelledby="reels-title" className="relative px-5 py-20 sm:py-24">
@@ -1874,8 +1893,8 @@ function Reels() {
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 justify-items-center gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
-          {[0, 1, 2].map((index) => (
-            <PhoneMockup key={index} reel={comingSoonReel} floatIndex={index} />
+          {[featuredReel, comingSoonReel, comingSoonReel].map((reel, index) => (
+            <PhoneMockup key={index} reel={reel} floatIndex={index} />
           ))}
         </div>
       </div>
