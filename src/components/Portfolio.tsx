@@ -2405,16 +2405,16 @@ function Contact() {
         <Reveal delay={0.25}>
           <div className="mt-10 flex flex-col items-center gap-4">
             <a
-              href="mailto:hello.fumemedia@gmail.com"
+              href="mailto:hoosenammara@gmail.com"
               className="rounded-full bg-[color:var(--cream)] px-8 py-4 text-base font-medium text-[color:var(--burgundy)] shadow-lg transition hover:-translate-y-0.5 hover:bg-[color:var(--star)]"
             >
               Let's work together →
             </a>
             <a
-              href="mailto:hello.fumemedia@gmail.com"
+              href="mailto:hoosenammara@gmail.com"
               className="text-sm text-[color:var(--cream)]/60 underline-offset-4 hover:underline"
             >
-              hello.fumemedia@gmail.com
+              hoosenammara@gmail.com
             </a>
           </div>
         </Reveal>
