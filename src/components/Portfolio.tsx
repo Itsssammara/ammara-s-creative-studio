@@ -1878,7 +1878,7 @@ function Reels() {
       />
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="text-center">
+          <div className="text-left">
             <span className="handwritten text-2xl text-[color:var(--star)]">short-form video</span>
             <h2 id="reels-title" className="heavy mt-2 text-5xl uppercase text-[color:var(--cream)] sm:text-6xl">
               Reels.
@@ -2445,8 +2445,8 @@ export default function Portfolio() {
       <About />
       <Background />
       <Logofolio />
-      <SocialProjects />
       <Reels />
+      <SocialProjects />
       <Results />
       <Packages />
       <Testimonials />
