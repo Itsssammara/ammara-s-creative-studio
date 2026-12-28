@@ -1388,7 +1388,7 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelEntry; floatIndex?: n
             className="relative overflow-hidden rounded-[28px]"
             style={{
               aspectRatio: "9 / 19.5",
-              background: "var(--accent)",
+              background: "#000",
               color: "var(--cream)",
             }}
           >
@@ -1408,7 +1408,7 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelEntry; floatIndex?: n
                 loop
                 playsInline
                 preload="metadata"
-                className="absolute inset-0 h-full w-full object-contain"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             ) : (
               <div className="relative z-10 flex h-full flex-col items-center justify-center p-4 text-center">
@@ -1868,6 +1868,8 @@ function SocialProjects() {
 }
 
 function Reels() {
+  const visibleReels = reels.slice(0, 3);
+
   return (
     <section id="reels" aria-labelledby="reels-title" className="relative px-5 py-20 sm:py-24">
       <ChalkStar
@@ -1885,7 +1887,7 @@ function Reels() {
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 justify-items-center gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
-          {reels.map((reel, index) => (
+          {visibleReels.map((reel, index) => (
             <PhoneMockup key={reel.id} reel={reel} floatIndex={index} />
           ))}
         </div>
@@ -1893,6 +1895,7 @@ function Reels() {
     </section>
   );
 }
+
 
 // sample results section
 const metrics = [

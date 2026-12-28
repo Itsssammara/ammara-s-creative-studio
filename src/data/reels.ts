@@ -23,23 +23,18 @@ export type ReelEntry = {
  */
 export const reels: ReelEntry[] = [
   {
-    id: "gatesville-pet-centre",
+    id: "gatesville-pet-centre-1",
     altText: "The Gatesville Pet Centre promotional reel",
     videoSrc: "/reels/gatesville-pet-centre-reel-1.mp4",
   },
   {
-    id: "reel-coming-soon-2",
-    altText: "Reel preview coming soon",
-    headline: "Coming Soon",
+    id: "gatesville-pet-centre-2",
+    altText: "The Gatesville Pet Centre promotional reel",
+    videoSrc: "/reels/gatesville-pet-centre-reel-1.mp4",
   },
   {
-    id: "reel-coming-soon-3",
-    altText: "Reel preview coming soon",
-    headline: "Coming Soon",
-  },
-  {
-    id: "audit-added-entry",
-    altText: "Audit test reel entry",
-    headline: "Added from data",
+    id: "gatesville-pet-centre-3",
+    altText: "The Gatesville Pet Centre promotional reel",
+    videoSrc: "/reels/gatesville-pet-centre-reel-1.mp4",
   },
 ];
