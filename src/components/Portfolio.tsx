@@ -600,8 +600,7 @@ function About() {
 
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[color:var(--cream)]/90 sm:text-lg">
-              Hi, I'm Ammara, a Cape Town-based Social Media Manager, Paid Media Specialist and founder of Fume Media. 
-              With a background spanning agency management, graphic design and web development (WordPress & Elementor), I bridge the gap between creative storytelling and performance marketing.
+              Hi, I'm Ammara, a Cape Town-based Social Media Manager, Paid Media Specialist and Content Creator. With a background spanning agency management, graphic design and web development (WordPress & Elementor), I bridge the gap between creative storytelling and performance marketing.
 
             </p>
           </Reveal>
@@ -621,7 +620,7 @@ function About() {
             </Reveal>
             <Reveal delay={0.32}>
               <p className="max-w-xl text-base leading-relaxed text-[color:var(--cream)]/90 sm:text-lg">
-                Over the past year, I've managed organic and paid campaigns for 10+ brands across South Africa, handling everything from content calendars and Meta Ads to full website builds and lead automation. Right now, I'm actively expanding my paid media and analytics toolkit with Google Ads, GA4 and TikTok for Business to give my clients an even sharper edge. I believe great marketing comes down to active listening, obsessive attention to detail and being a partner you can genuinely rely on.
+                Over the past year, I've managed organic and paid campaigns for 10+ brands across South Africa, handling everything from content calendars and Meta Ads to full website builds and lead automation. Right now, I'm actively expanding my paid media and analytics toolkit with Google Ads, GA4 and TikTok for Business to give brands an even sharper edge. I believe great marketing comes down to active listening, obsessive attention to detail and being a partner you can genuinely rely on.
               </p>
             </Reveal>
           </div>
