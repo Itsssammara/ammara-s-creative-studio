@@ -30,11 +30,11 @@ export const reels: ReelEntry[] = [
   {
     id: "gatesville-pet-centre-2",
     altText: "The Gatesville Pet Centre promotional reel",
-    videoSrc: "/reels/gatesville-pet-centre-reel-1.mp4",
+    videoSrc: "/reels/libra-joiners-reel-2",
   },
   {
     id: "gatesville-pet-centre-3",
     altText: "The Gatesville Pet Centre promotional reel",
-    videoSrc: "/reels/gatesville-pet-centre-reel-1.mp4",
+    videoSrc: "/reels/alphen-market-reel-3.mp4",
   },
 ];
