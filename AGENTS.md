@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep phone mockups in a dedicated Reels section rather than repeating them inside case studies, so project imagery can use the full available width.
+- Keep reel entries in `src/data/reels.ts` and serve video/poster files from `public/reels/` with root-relative paths, so new media appears reliably in production.

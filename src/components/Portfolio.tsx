@@ -31,7 +31,7 @@ import proPreOwned5Asset from "../assets/pro-preowned-slide-5.jpeg";
 import yogaMetaCampaignSlide1 from "../assets/yoga-meta-campaign-slide-1.jpg";
 import yogaMetaCampaignSlide2 from "../assets/yoga-meta-campaign-slide-2.jpg";
 import hydrotechLogo from "../assets/Hydrotech-Innovations-logo.png";
-import gatesvilleReel from "@/assets/gatesville-pet-centre-reel-1.mp4.asset.json";
+import { reels, type ReelEntry } from "@/data/reels";
  
 /* ---------- Animation helpers ---------- */
 
@@ -922,7 +922,6 @@ type ReelTile = {
   caption?: string;
   emoji?: string;
   altText: string;
-  videoUrl?: string;
 };
 
 type Metric = { value: string; label: string };
@@ -1367,9 +1366,10 @@ function PostImage({ tile, className = "" }: { tile: PostTile; className?: strin
 }
 
 /** Lightweight CSS phone mockup — no external asset needed. */
-function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelTile; floatIndex?: number }) {
+function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelEntry; floatIndex?: number }) {
   return (
     <motion.div
+      data-reel-id={reel.id}
       className="relative mx-auto w-[190px] sm:w-[210px] lg:w-[230px]"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -1387,7 +1387,11 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelTile; floatIndex?: nu
           {/* Screen */}
           <div
             className="relative overflow-hidden rounded-[28px]"
-            style={{ aspectRatio: "9 / 19.5", background: reel.bg, color: reel.fg }}
+            style={{
+              aspectRatio: "9 / 19.5",
+              background: "var(--accent)",
+              color: "var(--cream)",
+            }}
           >
             {/* Notch */}
             <div
@@ -1395,20 +1399,22 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelTile; floatIndex?: nu
               className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full"
               style={{ background: "oklch(0.1 0.03 22)" }}
             />
-            {reel.videoUrl ? (
+            {reel.videoSrc ? (
               <video
-                src={reel.videoUrl}
+                src={reel.videoSrc}
+                poster={reel.posterSrc}
                 aria-label={reel.altText}
                 autoPlay
                 muted
                 loop
                 playsInline
+                preload="metadata"
                 className="absolute inset-0 h-full w-full object-contain"
               />
             ) : (
               <div className="relative z-10 flex h-full flex-col items-center justify-center p-4 text-center">
                 <div className="font-display text-xl font-semibold italic leading-tight sm:text-3xl">
-                  {reel.headline}
+                  {reel.headline ?? "Coming Soon"}
                 </div>
               </div>
             )}
@@ -1862,19 +1868,6 @@ function SocialProjects() {
   );
 }
 
-const comingSoonReel: ReelTile = {
-  bg: "var(--accent)",
-  fg: "var(--cream)",
-  headline: "Coming Soon",
-  altText: "Reel preview coming soon",
-};
-
-const featuredReel: ReelTile = {
-  ...comingSoonReel,
-  altText: "The Gatesville Pet Centre promotional reel",
-  videoUrl: gatesvilleReel.url,
-};
-
 function Reels() {
   return (
     <section id="reels" aria-labelledby="reels-title" className="relative px-5 py-20 sm:py-24">
@@ -1893,8 +1886,8 @@ function Reels() {
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 justify-items-center gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
-          {[featuredReel, comingSoonReel, comingSoonReel].map((reel, index) => (
-            <PhoneMockup key={index} reel={reel} floatIndex={index} />
+          {reels.map((reel, index) => (
+            <PhoneMockup key={reel.id} reel={reel} floatIndex={index} />
           ))}
         </div>
       </div>
