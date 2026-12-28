@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import type { ReactNode, CSSProperties } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import canvaLogo from "@/assets/ammaras-tool-icon-canva.svg";
 import capcutLogo from "@/assets/ammaras-tool-icon-capcut.svg";
 import metaLogo from "@/assets/ammaras-tool-icon-meta-business-suite.svg";
@@ -1364,8 +1364,32 @@ function PostImage({ tile, className = "" }: { tile: PostTile; className?: strin
   );
 }
 
-/** Lightweight CSS phone mockup — no external asset needed. */
 function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelEntry; floatIndex?: number }) {
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+    }
+  }, [reel.videoSrc]);
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const nextMuted = !video.muted;
+    video.defaultMuted = nextMuted;
+    video.muted = nextMuted;
+    video.volume = 1;
+    setIsMuted(nextMuted);
+
+    if (!nextMuted) {
+      video.play().catch(() => {});
+    }
+  };
+
   return (
     <motion.div
       data-reel-id={reel.id}
@@ -1383,7 +1407,6 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelEntry; floatIndex?: n
           className="relative rounded-[36px] p-[8px] shadow-[0_25px_60px_-20px_oklch(0_0_0/0.6)]"
           style={{ background: "oklch(0.14 0.05 22)" }}
         >
-          {/* Screen */}
           <div
             className="relative overflow-hidden rounded-[28px]"
             style={{
@@ -1392,24 +1415,33 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelEntry; floatIndex?: n
               color: "var(--cream)",
             }}
           >
-            {/* Notch */}
             <div
               aria-hidden
               className="absolute left-1/2 top-2 z-10 h-4 w-20 -translate-x-1/2 rounded-full"
               style={{ background: "oklch(0.1 0.03 22)" }}
             />
             {reel.videoSrc ? (
-              <video
-                src={reel.videoSrc}
-                poster={reel.posterSrc}
-                aria-label={reel.altText}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
+              <>
+            <video
+              ref={videoRef}
+              src={reel.videoSrc}
+              poster={reel.posterSrc}
+              aria-label={reel.altText}
+              autoPlay
+              loop
+              playsInline
+              preload="metadata"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={isMuted ? `Unmute ${reel.altText}` : `Mute ${reel.altText}`}
+                  className="absolute bottom-3 right-3 z-20 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm transition hover:bg-black/85"
+                >
+                  {isMuted ? "Unmute" : "Sound on"}
+                </button>
+              </>
             ) : (
               <div className="relative z-10 flex h-full flex-col items-center justify-center p-4 text-center">
                 <div className="font-display text-xl font-semibold italic leading-tight sm:text-3xl">
@@ -1424,6 +1456,8 @@ function PhoneMockup({ reel, floatIndex = 0 }: { reel: ReelEntry; floatIndex?: n
     </motion.div>
   );
 }
+
+
 
 function MetricCard({ metric }: { metric: Metric }) {
   return (
