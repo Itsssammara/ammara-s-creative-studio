@@ -30,7 +30,7 @@ export const reels: ReelEntry[] = [
   {
     id: "libra-joiners-reel-2",
     altText: "Libra Joiners promotional reel",
-    videoSrc: "/reels/libra-joiners-reel-2",
+    videoSrc: "/reels/libra-joiners-reel-2.mp4",
   },
   {
     id: "alphen-market-reel-3",
